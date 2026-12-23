@@ -50,7 +50,8 @@ https://claude.ai/code/routines 에서 **New task**로 만든다.
 | 항목 | 값 |
 |---|---|
 | 지시 | `이 저장소의 automation/daily-update.md를 읽고 그대로 따른다. 지금은 예약 실행이라 질문에 답할 사람이 없다.` |
-| 저장소 | 이 저장소 |
+| 저장소 | 이 저장소. PR을 올릴 수 있게 [Claude GitHub App](https://github.com/apps/claude)을 이 저장소에 설치해 둔다 |
+| 모델 | Claude Opus. 시험할 때 쓴 모델이다 |
 | 시각 | 하루 한 번. 정각은 밀릴 수 있으니 오전 7시 17분처럼 정각을 피한다 |
 | 환경 | 네트워크 **Limited**, 패키지 관리자 허용을 켜고 `developers.openai.com`, `claude.dev`, `www.youtube.com`을 추가 |
 | 커넥터 | 모두 뺀다 |
@@ -61,13 +62,15 @@ https://claude.ai/code/routines 에서 **New task**로 만든다.
 
 갱신 하나가 커밋 하나다. 잘못된 갱신은 그 PR에서 **Revert**를 누르거나 `git revert <커밋>`으로 되돌린다.
 
+되돌리면 다음 날 예약 작업이 같은 공식 문서를 다시 읽고 새로 고친다. 그 내용도 마음에 들지 않으면 되돌리지 말고 가이드의 그 줄을 직접 고쳐 main에 저장한다. 직접 고친 줄은 공식 문서의 그 부분이 또 바뀔 때까지 그대로 남는다.
+
 ## 직접 고칠 때
 
 ```bash
 python3 -m unittest discover tests       # 스크립트 시험
 python3 scripts/check.py --online        # 저장소 규칙, 인용한 소제목이 공식 문서에 있는지
 python3 scripts/watch.py                 # 공식 문서가 달라졌는지
-claude plugin eval plugins/reverse-prompt --runs 1 --ablation none --scaffold --allow-tools Write -j 6 --judge-model sonnet
+claude plugin eval plugins/reverse-prompt --runs 1 --ablation none --scaffold --allow-tools Write -j 6 --judge-model claude-sonnet-5-6
 ```
 
 마지막 줄은 스킬을 실제로 돌려 보는 평가라 요금제 사용량을 쓴다.
