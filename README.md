@@ -15,6 +15,8 @@ Claude Code에서 한 줄씩 실행한다.
 
 자동 업데이트는 기본으로 꺼져 있다. `/plugin` → **Marketplaces** → `reverse-prompt-market`에서 한 번 켠다. 새 내용은 다음에 Claude Code를 켤 때 적용된다. 바로 쓰려면 `/reload-plugins`를 실행한다.
 
+claude.ai에 같은 이름의 사본을 올려 두었다면 터미널에서는 이 플러그인이 대신 실행된다. Claude 앱의 사본은 저절로 갱신되지 않으니 새 파일을 다시 올려야 한다.
+
 ## 쓰는 법
 
 ```
