@@ -103,6 +103,32 @@
       "Handle safeguard refusals": "7c2277e45b69db92",
       "Tell the model about a refusal": "4f35584bbd7db860",
       "More on Claude Opus 5.6": "ac7dc0f9ee05cb9c"
+    },
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6": {
+      "머리말": "59625e3c312fa772",
+      "Where to start": "c2f2088e8c1d3d59",
+      "Calibrate effort": "b8548afca6f7704c",
+      "Migrate from thinking off": "100f07503ecb910f",
+      "Reduce thinking": "57f078d25efc7874",
+      "Speed up memory recall": "4ba70280336deb6a",
+      "Show text before tool calls": "d94dedd111223d4f",
+      "Limit questions and unrequested changes": "231c246dd313494d",
+      "Limit long web research": "3b620b5b94e52f7d",
+      "Reduce pauses in computer use": "a7a8a8289be38c9a",
+      "Speed up webpage edits": "b93eae6c7cd02bc3",
+      "Ask for progress updates": "b1295e1433e0dd64",
+      "Ask for complete final reports": "0f05e63d5c673956",
+      "Save progress to memory": "6833278020248ebb",
+      "Use compaction on long tasks": "8cd499a680b73088",
+      "Keep file paths in summaries": "9284ed444c2a1d3a",
+      "Keep early details in summaries": "12e37c5bb907a998",
+      "Hide summaries from end users": "76e5951dbe1e9b3f",
+      "Reduce calls to removed tools": "babb69b86f4a277d",
+      "Reinforce system prompt rules": "03c35f1559cb65f0",
+      "Restore missing citations": "11f0a6073d03a02f",
+      "Review formatting instructions": "f3d9b30007d4ebe9",
+      "Handle safeguard refusals": "986437e65249db3d",
+      "More on Claude Sonnet 5.6": "4bd4ad614a578db0"
     }
   },
   "waiting": {}
