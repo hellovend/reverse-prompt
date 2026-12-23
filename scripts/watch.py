@@ -89,7 +89,7 @@ def unused_tips(root, data):
         if (root / SKILL / m["guide"]).exists()
     }
     return [
-        f"{item['model']}: {item['text'][0]}"
+        item["text"][0].strip()
         for code, item in candidates.items()
         if item["state"] == "x" and f"[{code}: " not in guides.get(item["model"], f"[{code}: ")
     ]

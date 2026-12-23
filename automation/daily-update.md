@@ -71,7 +71,8 @@ python3 scripts/watch.py
   - 공식 문서: 어긋나지 않음 / 관련 내용 없음
 ```
 
-- 직접 열어 본 출처만 적는다. 찾은 요약만 보고 쓰지 않는다. 번호는 마지막 번호에 이어서 쓴다.
+- 검색 결과만 훑고 끝내지 않는다. 나아 보이는 것을 세 개까지 직접 열어 보고 고른다. 열리지 않으면 건너뛴다. 남의 GitHub 저장소는 `gh api`로 열리지 않으니 `raw.githubusercontent.com` 주소로 파일을 읽는다.
+- 직접 열어 본 출처만 적는다. 번호는 마지막 번호에 이어서 쓴다.
 - 유튜브는 자막이 열리지 않는 일이 많다. 그때는 영상 설명을 읽고, 설명에 적힌 글이나 저장소의 원문을 열어 그것을 출처로 쓴다.
 - 공식 문서와 어긋나거나, 이미 가이드에 있거나, 이미 목록에 있는 것(`[-]`로 거절된 것 포함)은 넣지 않는다.
 - 어떤 결과가 좋아졌는지 보여 주는 자료를 먼저 고른다. 마땅한 것이 없으면 넣지 않는다.
@@ -99,16 +100,29 @@ python3 scripts/check.py --base origin/main --online
 
 ## 5. PR을 올린다
 
-브랜치를 올리고 main으로 가는 PR을 만든다. GitHub 도구나 `gh api repos/{owner}/{repo}/pulls`를 쓴다. 이름이 `claude/model-update-`로 시작하는 옛 PR이 열려 있으면 "새 PR로 대신한다"고 적고 닫는다.
+`gh pr`와 `gh issue`는 예약 환경에서 막힌다. 처음부터 `gh api`를 쓴다. `<저장소>`는 `git remote get-url origin`이 보여 주는 주소의 마지막 두 칸(`계정/이름`)이다.
 
-PR 본문에는 다음을 적는다.
+```bash
+git push -u origin HEAD
+gh api "repos/<저장소>/pulls?state=open" --jq '.[] | "\(.number) \(.head.ref)"'
+gh api repos/<저장소>/pulls -f title="<제목>" -f head="<브랜치>" -f base=main -F body=@/tmp/pr-body.md --jq .number
+```
+
+둘째 줄에서 `claude/model-update-`로 시작하는 옛 PR이 나오면, 새 PR을 만든 뒤 닫는다.
+
+```bash
+gh api repos/<저장소>/issues/<옛 번호>/comments -f body="새 PR로 대신한다."
+gh api -X PATCH repos/<저장소>/pulls/<옛 번호> -f state=closed
+```
+
+`/tmp/pr-body.md`에 쓰는 본문에는 다음을 담는다.
 
 - 바뀐 공식 문서와 소제목, 그에 따라 고친 줄
 - 읽었지만 가이드에 넣지 않은 변경과 이유
 - 새 팁 후보
 - 만들어 본 프롬프트를 확인한 결과. 못 한 확인이 있으면 못 했다고 적는다
 
-PR을 만든 뒤 10분까지 기다려 합쳐졌는지 본다.
+PR을 만든 뒤 10분까지 기다리며 `gh api repos/<저장소>/pulls/<번호> --jq .merged`가 `true`가 되는지 본다. PR을 만들지 못했으면 브랜치 이름과 오류를 알림으로 보낸다.
 
 ## 6. 알릴 일이 있을 때만 알린다
 
