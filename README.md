@@ -9,7 +9,7 @@
 Claude Code에서 한 줄씩 실행한다.
 
 ```
-/plugin marketplace add <계정>/reverse-prompt
+/plugin marketplace add hellovend/reverse-prompt
 /plugin install reverse-prompt@reverse-prompt-market
 ```
 
