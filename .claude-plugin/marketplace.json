@@ -1,0 +1,12 @@
+{
+  "name": "reverse-prompt-market",
+  "description": "인터뷰로 의도를 끌어내 모델에 맞는 프롬프트를 써 주는 스킬",
+  "owner": { "name": "reverse-prompt" },
+  "plugins": [
+    {
+      "name": "reverse-prompt",
+      "source": "./plugins/reverse-prompt",
+      "description": "쓸 모델을 고르면 나를 인터뷰하고, 그 모델에 맞는 프롬프트 파일을 만든다"
+    }
+  ]
+}
