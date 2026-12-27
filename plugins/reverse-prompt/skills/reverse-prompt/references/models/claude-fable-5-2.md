@@ -1,6 +1,6 @@
 # Claude Fable 5.2
 
-확인일: 2026-12-23
+확인일: 2026-12-28
 
 - A: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
 - B: https://claude.dev/blog/getting-the-most-out-of-opus-5-6
