@@ -1,6 +1,6 @@
 # Claude Sonnet 5.6
 
-확인일: 2026-12-28
+확인일: 2027-01-02
 
 - A: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
 - B: https://claude.dev/blog/getting-the-most-out-of-opus-5-6

@@ -1,6 +1,6 @@
 # GPT-6.3 Astra
 
-확인일: 2026-12-28
+확인일: 2027-01-02
 
 - A: https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra
 - B: https://developers.openai.com/api/docs/guides/persistent-reasoning
